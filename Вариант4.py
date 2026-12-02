@@ -51,7 +51,16 @@ def main():
         print()
 
     print("=== Ввод своей матрицы ===")
-    print_result(read_matrix())
+    try:
+        matrix = read_matrix()
+        print_result(matrix)
+    except ValueError as e:
+        print(f"Ошибка ввода: {e}")
+        print("Нужно вводить целые числа, строки должны быть длины N.")
+    except EOFError:
+        print("Ввод прерван.")
+    except KeyboardInterrupt:
+        print("\nПрограмма остановлена пользователем.")
 
 
 if __name__ == "__main__":
